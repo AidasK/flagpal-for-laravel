@@ -345,7 +345,6 @@ it('records a metric', function (bool $hasErrors) {
         MetricTimeSeries::FEATURE_SET => $set->toJsonApiArray(),
         MetricTimeSeries::VALUE => 100,
         MetricTimeSeries::TIME_SEGMENT => $date = Carbon::now(),
-        MetricTimeSeries::FEATURES => [],
     ]);
 
     $metricTimeSeriesRepository->expects($this->once())

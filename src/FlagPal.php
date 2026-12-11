@@ -134,13 +134,18 @@ class FlagPal
             return true;
         }
 
-        $item = $this->itemHydrator->hydrate(new MetricTimeSeries, [
+        $attributes = [
             MetricTimeSeries::METRIC => $metric->toJsonApiArray(),
             MetricTimeSeries::FEATURE_SET => $set->toJsonApiArray(),
             MetricTimeSeries::VALUE => $value,
             MetricTimeSeries::TIME_SEGMENT => $dateTime?->format('Y-m-d H:i:s') ?? date('Y-m-d H:i:s'),
-            MetricTimeSeries::FEATURES => $features,
-        ]);
+        ];
+        // A FlagPal API from before feature segmentation refuses the unknown attribute.
+        if ($features !== []) {
+            $attributes[MetricTimeSeries::FEATURES] = $features;
+        }
+
+        $item = $this->itemHydrator->hydrate(new MetricTimeSeries, $attributes);
 
         $document = $this->metricTimeSeriesRepository->create($item, [], $this->headers());
 
